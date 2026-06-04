@@ -1,0 +1,42 @@
+{
+  "name": "backend-loteria",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "go1": "tsc -w",
+    "go2": "nodemon ./dist/index.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@types/bcrypt": "^3.0.0",
+    "axios": "^0.21.1",
+    "bcrypt": "^5.0.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^8.2.0",
+    "excel4node": "^1.7.2",
+    "express": "^4.17.1",
+    "express-fileupload": "^1.1.7-alpha.4",
+    "express-validator": "^6.6.0",
+    "google-auth-library": "^6.0.5",
+    "jsonwebtoken": "^8.5.1",
+    "jwt-decode": "^2.2.0",
+    "mongoose": "^5.9.24",
+    "nanoid": "^3.1.20",
+    "nodemailer": "^6.5.0",
+    "socket.io": "^2.1.1",
+    "uuid": "^8.2.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.4",
+    "@types/express": "^4.16.0",
+    "@types/node": "^14.6.4",
+    "@types/socket.io": "^2.1.0",
+    "typescript": "^3.9.5"
+  }
+}
