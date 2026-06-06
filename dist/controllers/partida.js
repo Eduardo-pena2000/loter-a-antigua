@@ -17,7 +17,7 @@ const { generarJWT, validarJWTAdmin } = require('../helpers/jwt');
 //Jugadores
 const Jugador = require('../models/jugador.model');
 const PartidaVip = require('../models/partidavip.model');
-const getJugadoresPartida = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.getJugadoresPartida = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('partida.ts - getJugadoresPartida');
     try {
         const uid = req.uid; //Este valor viene del JWT
@@ -42,7 +42,6 @@ const getJugadoresPartida = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...a
         });
     }
 });
-exports.getJugadoresPartida = getJugadoresPartida;
 module.exports = {
     getJugadoresPartida: exports.getJugadoresPartida
 };

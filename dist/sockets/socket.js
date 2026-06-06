@@ -15,7 +15,7 @@ const PartidaVip = require('../models/partidavip.model');
 const { generarJWT } = require('../helpers/jwt');
 var jwtDecode = require('jwt-decode');
 /* FUNCIONES QUE USAN LOS SOCKETS */
-const getSalasCliente = (cliente) => __awaiter(void 0, void 0, void 0, function* () {
+exports.getSalasCliente = (cliente) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         //Obtiene las salas en las que está el cliente
         let llavesCliente = Object.keys(cliente.rooms);
@@ -39,8 +39,7 @@ const getSalasCliente = (cliente) => __awaiter(void 0, void 0, void 0, function*
         return '';
     }
 });
-exports.getSalasCliente = getSalasCliente;
-const sacarSalas = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.sacarSalas = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     let jugadores = [];
     try {
         //Obtiene las salas en las que está el cliente
@@ -60,56 +59,51 @@ const sacarSalas = (cliente, servidor) => __awaiter(void 0, void 0, void 0, func
             console.log('sockets.ts | sacarSalas - No hay salones a los que desconectar');
         }
     }
-    catch (_a) {
+    catch (_b) {
         console.error('socket.ts | sacarSalas - Error');
     }
     return jugadores;
 });
-exports.sacarSalas = sacarSalas;
 /* FUNCIONES DE LOS SOCKETS  */
-const crearSala = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.crearSala = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('crear-sala', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
-        yield (0, exports.sacarSalas)(cliente, servidor);
+        yield exports.sacarSalas(cliente, servidor);
         let idPartida = yield servidor.crearPartida(cliente.id, payload);
         let partida = yield servidor.traerDatosPartida(idPartida);
         cliente.join(idPartida);
         funcionDeRepuesta({ partida });
     }));
 });
-exports.crearSala = crearSala;
-const crearSalaVIP = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.crearSalaVIP = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('crear-sala-vip', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         console.log('socket.ts - crearSalaVIP');
-        yield (0, exports.sacarSalas)(cliente, servidor);
+        yield exports.sacarSalas(cliente, servidor);
         let idPartida = yield servidor.crearPartidaVIP(cliente.id, payload);
         let partida = yield servidor.traerDatosPartida(idPartida);
         cliente.join(idPartida);
         funcionDeRepuesta({ partida });
     }));
 });
-exports.crearSalaVIP = crearSalaVIP;
-const cerrarSala = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.cerrarSala = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('cerrar-sala', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         console.log('socket.ts - crearSalaVIP');
         cliente.to(payload.codigoSala).emit('salir-partida-jugador', {});
-        yield (0, exports.sacarSalas)(cliente, servidor);
+        yield exports.sacarSalas(cliente, servidor);
         servidor.eliminarPartida(payload.codigoSala);
         funcionDeRepuesta({ estatus: 'Ok' });
     }));
 });
-exports.cerrarSala = cerrarSala;
-const actualizarSalaVIP = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.actualizarSalaVIP = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('actualizar-sala-vip', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         console.log('socket.ts - crearSalaVIP');
-        yield (0, exports.sacarSalas)(cliente, servidor);
+        yield exports.sacarSalas(cliente, servidor);
         let idPartida = yield servidor.actualizarPartidaVIP(cliente.id, payload);
         let partida = yield servidor.traerDatosPartida(idPartida);
         cliente.join(idPartida);
         funcionDeRepuesta({ partida });
     }));
 });
-exports.actualizarSalaVIP = actualizarSalaVIP;
-const ingresarJugador = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.ingresarJugador = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('ingresar-sala', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         let idSocketJugador = cliente.id;
         let idPartida = payload.idPartida;
@@ -121,7 +115,7 @@ const ingresarJugador = (cliente, servidor) => __awaiter(void 0, void 0, void 0,
             funcionDeRepuesta({ estatus: false });
         }
         else {
-            yield (0, exports.sacarSalas)(cliente, servidor);
+            yield exports.sacarSalas(cliente, servidor);
             if (partida.jugadores.length >= 10) {
                 //Si hay más de 10 jugadores, la sala la mandamos llena
                 funcionDeRepuesta({ estatus: false });
@@ -141,8 +135,7 @@ const ingresarJugador = (cliente, servidor) => __awaiter(void 0, void 0, void 0,
         }
     }));
 });
-exports.ingresarJugador = ingresarJugador;
-const ingresarJugadorVIP = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.ingresarJugadorVIP = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('ingresar-sala-VIP', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         console.log('ingresarJugadorVIP - ingresar-sala-VIP');
         let idSocketJugador = cliente.id;
@@ -151,7 +144,7 @@ const ingresarJugadorVIP = (cliente, servidor) => __awaiter(void 0, void 0, void
         let idJugador = payload.idJugador;
         let partida = servidor.traerDatosPartida(idPartida);
         try {
-            yield (0, exports.sacarSalas)(cliente, servidor);
+            yield exports.sacarSalas(cliente, servidor);
             let partidaDB = yield PartidaVip.findOne({ idPartida })
                 .populate('inscritos.idJugador', 'nombre _id email tableros');
             const jugadorDB = yield Jugador.findById(idJugador);
@@ -259,13 +252,12 @@ const ingresarJugadorVIP = (cliente, servidor) => __awaiter(void 0, void 0, void
         }
     }));
 });
-exports.ingresarJugadorVIP = ingresarJugadorVIP;
-const actualizarTiempoJuego = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.actualizarTiempoJuego = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('actualizar-tiempo-juego', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         console.log('actualizar-tiempo-juego', payload);
         try {
             let idSocketJugador = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             if (idSocketJugador == partida.idSocketHost) {
                 console.log('actualizar-tiempo-juego ok');
@@ -277,18 +269,17 @@ const actualizarTiempoJuego = (cliente, servidor) => __awaiter(void 0, void 0, v
                 console.log('Error al cambiar actualizar-tiempo-juego');
             }
         }
-        catch (_a) {
+        catch (_c) {
             console.error('socket.ts | actualizarTipoJuego - Error');
         }
     }));
 });
-exports.actualizarTiempoJuego = actualizarTiempoJuego;
-const actualizarGananciaJuego = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.actualizarGananciaJuego = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('actualizar-ganancia-juego', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         console.log('actualizar-ganancia-juego', payload);
         try {
             let idSocketJugador = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             if (idSocketJugador == partida.idSocketHost) {
                 console.log('actualizar-tiempo-juego ok');
@@ -300,18 +291,17 @@ const actualizarGananciaJuego = (cliente, servidor) => __awaiter(void 0, void 0,
                 console.log('Error al cambiar actualizar-ganancia-juego');
             }
         }
-        catch (_a) {
+        catch (_d) {
             console.error('socket.ts | actualizarTipoJuego - Error');
         }
     }));
 });
-exports.actualizarGananciaJuego = actualizarGananciaJuego;
-const actualizarNoPartidaVIP = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.actualizarNoPartidaVIP = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('set-no-partida', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         console.log('set-no-partida', payload);
         try {
             let idSocketJugador = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             partida.tiradas = payload.noPartida;
             partida.tipoJuego = payload.tipoJuego;
@@ -333,17 +323,16 @@ const actualizarNoPartidaVIP = (cliente, servidor) => __awaiter(void 0, void 0, 
                 totalJuegos: payload.totalJuegos
             });
         }
-        catch (_a) {
+        catch (_e) {
             console.error('socket.ts | actualizarTipoSala - Error');
         }
     }));
 });
-exports.actualizarNoPartidaVIP = actualizarNoPartidaVIP;
-const actualizarHost = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.actualizarHost = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('actualizar-host-vip', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             let idSocketJugador = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             partida.setHost(payload.host, 'Administrador', 'ABC');
             cliente.to(idPartida).emit('nuevo-host', { idHost: payload.host });
@@ -351,17 +340,16 @@ const actualizarHost = (cliente, servidor) => __awaiter(void 0, void 0, void 0, 
                 idSocketHost: payload.host
             });
         }
-        catch (_a) {
+        catch (_f) {
             console.error('socket.ts | actualizarTipoSala - Error');
         }
     }));
 });
-exports.actualizarHost = actualizarHost;
-const actualizarTipoSala = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.actualizarTipoSala = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('actualizar-tipo-sala', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             let idSocketJugador = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             if (idSocketJugador == partida.idSocketHost) {
                 partida.tipoSala = payload.tipoSala;
@@ -375,18 +363,17 @@ const actualizarTipoSala = (cliente, servidor) => __awaiter(void 0, void 0, void
                 console.log(partida.idSocketHost);
             }
         }
-        catch (_a) {
+        catch (_g) {
             console.error('socket.ts | actualizarTipoSala - Error');
         }
     }));
 });
-exports.actualizarTipoSala = actualizarTipoSala;
-const actualizarTipoJuego = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.actualizarTipoJuego = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('actualizar-tipo-juego', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         console.log('actualizar-tipo-juego', payload);
         try {
             let idSocketJugador = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             if (idSocketJugador == partida.idSocketHost) {
                 partida.tipoJuego = payload.tipoJuego;
@@ -397,18 +384,17 @@ const actualizarTipoJuego = (cliente, servidor) => __awaiter(void 0, void 0, voi
                 console.log('Error al cambiar actualizar-tipo-juego');
             }
         }
-        catch (_a) {
+        catch (_h) {
             console.error('socket.ts | actualizarTipoJuego - Error');
         }
     }));
 });
-exports.actualizarTipoJuego = actualizarTipoJuego;
-const actualizarTotalTiradas = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.actualizarTotalTiradas = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('actualizar-total-tiradas', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         console.log('actualizar-total-tiradas', payload);
         try {
             let idSocketJugador = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             if (idSocketJugador == partida.idSocketHost) {
                 partida.totalTiradas = payload.totalJuegos;
@@ -419,17 +405,16 @@ const actualizarTotalTiradas = (cliente, servidor) => __awaiter(void 0, void 0, 
                 console.log('Error al cambiar actualizar-total-tiradas');
             }
         }
-        catch (_a) {
+        catch (_j) {
             console.error('socket.ts | actualizarTipoJuego - Error');
         }
     }));
 });
-exports.actualizarTotalTiradas = actualizarTotalTiradas;
-const reiniciarPartida = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.reiniciarPartida = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('reiniciar-partida', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             let idSocketJugador = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             console.log('idSocketJugador', idSocketJugador);
             console.log('partida.idSocketHost', partida.idSocketHost);
@@ -443,18 +428,17 @@ const reiniciarPartida = (cliente, servidor) => __awaiter(void 0, void 0, void 0
                 console.log('Error al cambiar reiniciar-partida');
             }
         }
-        catch (_a) {
+        catch (_k) {
             console.error('socket.ts | actualizarTipoJuego - Error');
         }
     }));
 });
-exports.reiniciarPartida = reiniciarPartida;
-const marcarInicioJuego = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.marcarInicioJuego = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('iniciar-juego', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             let monedasJuego = 5;
             let idSocketJugador = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             console.log('idSocketJugador', idSocketJugador);
             console.log('partida.idSocketHost', partida.idSocketHost);
@@ -500,17 +484,16 @@ const marcarInicioJuego = (cliente, servidor) => __awaiter(void 0, void 0, void 
                 console.log('Error al cambiar iniciar-juego');
             }
         }
-        catch (_a) {
+        catch (_l) {
             console.error('socket.ts | actualizarTipoJuego - Error');
         }
     }));
 });
-exports.marcarInicioJuego = marcarInicioJuego;
-const marcarInicioJuegoVip = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.marcarInicioJuegoVip = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('iniciar-juego-vip', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             let idSocketJugador = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             if (idSocketJugador == partida.idSocketHost) {
                 console.log("Emitir inicio juego");
@@ -552,18 +535,17 @@ const marcarInicioJuegoVip = (cliente, servidor) => __awaiter(void 0, void 0, vo
                 console.log('Error al cambiar iniciar-juego-vip');
             }
         }
-        catch (_a) {
+        catch (_m) {
             console.error('socket.ts | actualizarTipoJuego - Error');
         }
     }));
 });
-exports.marcarInicioJuegoVip = marcarInicioJuegoVip;
-const usarTableroJuego = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.usarTableroJuego = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('usar-tablero', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             console.log('sockets.ts | usar-tablero - ok');
             let idSocketJugador = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             if (!partida) {
                 console.log("usarTableroJuego | Partida inactiva");
@@ -606,13 +588,12 @@ const usarTableroJuego = (cliente, servidor) => __awaiter(void 0, void 0, void 0
         }
     }));
 });
-exports.usarTableroJuego = usarTableroJuego;
-const retirarTableroJuego = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.retirarTableroJuego = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('retirar-tablero', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             console.log('sockets.ts | retirar-tablero - ok');
             let idSocketJugador = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             if (!partida) {
                 console.log("usarTableroJuego | Partida inactiva");
@@ -646,38 +627,36 @@ const retirarTableroJuego = (cliente, servidor) => __awaiter(void 0, void 0, voi
             let tableros = partida.retirarTableroJugador(idSocketJugador, payload.idTablero);
             funcionDeRepuesta({ estatus: true, tableros });
         }
-        catch (_a) {
+        catch (_o) {
             funcionDeRepuesta({ estatus: false, tableros: [] });
             console.error('socket.ts | desconectarPartida - Error');
         }
     }));
 });
-exports.retirarTableroJuego = retirarTableroJuego;
-const cambiarEstatusJugador = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.cambiarEstatusJugador = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('estatus-jugador', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             console.log('sockets.ts | estatus-jugador - ok');
             let idSocketJugador = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             let jugadores = partida.cambiarEstatusJugador(idSocketJugador, payload.estatusActualJugador);
             cliente.to(idPartida).emit('actualizar-jugadores', { jugadores: jugadores });
             funcionDeRepuesta({ estatus: true, estatusActualJugador: payload.estatusActualJugador, jugadores });
         }
-        catch (_a) {
+        catch (_p) {
             funcionDeRepuesta({ estatus: false, jugadores: [] });
             console.error('socket.ts | cambiarEstatusJugador - Error');
         }
     }));
 });
-exports.cambiarEstatusJugador = cambiarEstatusJugador;
-const expulsarJugador = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.expulsarJugador = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('expulsar-jugador', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             console.log('sockets.ts | estatus-jugador - ok');
             let idSocketJugador_pide = cliente.id;
             let idSocketJugador_expulsar = payload.idSocketJugador;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             if (idSocketJugador_pide == partida.idSocketHost) {
                 let jugadores = partida.borrarJugador(idSocketJugador_expulsar);
@@ -689,87 +668,82 @@ const expulsarJugador = (cliente, servidor) => __awaiter(void 0, void 0, void 0,
                 funcionDeRepuesta({ estatus: false, jugadores: [] });
             }
         }
-        catch (_a) {
+        catch (_q) {
             funcionDeRepuesta({ estatus: false, jugadores: [] });
             console.error('socket.ts | cambiarEstatusJugador - Error');
         }
     }));
 });
-exports.expulsarJugador = expulsarJugador;
-const getJugadoresSala = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.getJugadoresSala = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('get-jugadores-sala', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             console.log('sockets.ts | getJugadoresSala - ok');
             let idSocketJugador_pide = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             let jugadores = partida.getJugadores();
             funcionDeRepuesta({ estatus: true, jugadores });
         }
-        catch (_a) {
+        catch (_r) {
             console.error('socket.ts | getJugadoresSala - Error');
             funcionDeRepuesta({ estatus: false, jugadores: [] });
         }
     }));
 });
-exports.getJugadoresSala = getJugadoresSala;
-const getInfoSalaVIP = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.getInfoSalaVIP = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('get-info-sala', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             console.log('sockets.ts | getInfoSalaVIP - ok');
             let idSocketJugador_pide = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             let gananciaVip = partida.gananciaVip;
             let ganadores = partida.ganadores;
             funcionDeRepuesta({ estatus: true, gananciaVip, ganadores });
         }
-        catch (_a) {
+        catch (_s) {
             console.error('socket.ts | getGananciasJugador - Error');
             funcionDeRepuesta({ estatus: false, jugadores: [] });
         }
     }));
 });
-exports.getInfoSalaVIP = getInfoSalaVIP;
-const enviarMensajeVIP = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.enviarMensajeVIP = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('mensaje-vip', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             console.log('sockets.ts | enviarMensajeVIP - ok');
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             cliente.to(idPartida).emit('mensaje-vip', { mensaje: payload.mensaje });
             funcionDeRepuesta({ estatus: true });
         }
-        catch (_a) {
+        catch (_t) {
             console.error('socket.ts | enviarMensajeVIP - Error');
             funcionDeRepuesta({ estatus: false });
         }
     }));
 });
-exports.enviarMensajeVIP = enviarMensajeVIP;
-const getGananciasJugador = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.getGananciasJugador = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('get-ganancias-jugador', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             console.log('sockets.ts | getGananciasJugador - ok');
             let idSocketJugador_pide = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             let ganancias = partida.getGananciasJugador(idSocketJugador_pide);
             funcionDeRepuesta({ estatus: true, ganancias });
         }
-        catch (_a) {
+        catch (_u) {
             console.error('socket.ts | getGananciasJugador - Error');
             funcionDeRepuesta({ estatus: false, jugadores: [] });
         }
     }));
 });
-exports.getGananciasJugador = getGananciasJugador;
-const desconectarPartida = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.desconectarPartida = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('desconectar-juego', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             console.log('sockets.ts | desconectar-juego - ok');
             let idSocketJugador = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
-            let jugadores = yield (0, exports.sacarSalas)(cliente, servidor);
+            let idPartida = yield exports.getSalasCliente(cliente);
+            let jugadores = yield exports.sacarSalas(cliente, servidor);
             let partida = servidor.traerDatosPartida(idPartida);
             if (idSocketJugador == partida.idSocketHost && partida.nivelSala == 'free') {
                 if (partida.jugadores.length > 0) {
@@ -784,46 +758,42 @@ const desconectarPartida = (cliente, servidor) => __awaiter(void 0, void 0, void
             cliente.to(idPartida).emit('actualizar-jugadores', { jugadores: jugadores });
             funcionDeRepuesta({ estatus: true });
         }
-        catch (_a) {
+        catch (_v) {
             funcionDeRepuesta({ estatus: false });
             console.error('socket.ts | desconectarPartida - Error');
         }
     }));
 });
-exports.desconectarPartida = desconectarPartida;
-const desconectarJugador = (cliente, servidor) => {
-    (0, exports.sacarSalas)(cliente, servidor);
+exports.desconectarJugador = (cliente, servidor) => {
+    exports.sacarSalas(cliente, servidor);
 };
-exports.desconectarJugador = desconectarJugador;
-const desconectar = (cliente, servidor) => {
+exports.desconectar = (cliente, servidor) => {
     cliente.on('disconnecting', () => {
         console.log('sockets.ts | desconectar - Juegos Existentes servidor: ', servidor.juegos);
-        (0, exports.sacarSalas)(cliente, servidor);
+        exports.sacarSalas(cliente, servidor);
     });
     cliente.on('disconnect', () => {
         console.log('sockets.ts | desconectar - Cliente desconectado - ' + cliente.id);
-        (0, exports.sacarSalas)(cliente, servidor);
+        exports.sacarSalas(cliente, servidor);
     });
 };
-exports.desconectar = desconectar;
-const traerJuegosFree = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.traerJuegosFree = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('traer-juegos-free', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             console.log('sockets.ts | traer-juegos-free - ok');
             funcionDeRepuesta({ estatus: true, partidas: servidor.traerPartidasAlAzar() });
         }
-        catch (_a) {
+        catch (_w) {
             console.error('socket.ts | traerJuegosFree - Error');
         }
     }));
 });
-exports.traerJuegosFree = traerJuegosFree;
-const sacarCarta = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.sacarCarta = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('sacar-carta', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             console.log('sockets.ts | sacara-carta - ok');
             let idSocketJugador = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             if (idSocketJugador == partida.idSocketHost) {
                 console.log("sockets.ts | sacara-carta - sacamosCarta");
@@ -842,18 +812,17 @@ const sacarCarta = (cliente, servidor) => __awaiter(void 0, void 0, void 0, func
                 console.error('socket.ts | sacarCarta - Error');
             }
         }
-        catch (_a) {
+        catch (_x) {
             console.error('socket.ts | sacarCarta - Error');
         }
     }));
 });
-exports.sacarCarta = sacarCarta;
-const validarGanador = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.validarGanador = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('validar-ganador', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             console.log('sockets.ts | validar-ganador - ok');
             let idSocketJugador = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             //validarGanador -- idJugadorSocket:any, idTablero: string, token: string
             console.log('validarGanador - Antes');
@@ -871,18 +840,17 @@ const validarGanador = (cliente, servidor) => __awaiter(void 0, void 0, void 0, 
                 funcionDeRepuesta({ estatus: false, mensaje: ganador.mensaje });
             }
         }
-        catch (_a) {
+        catch (_y) {
             console.error('socket.ts | sacarCarta - Error');
         }
     }));
 });
-exports.validarGanador = validarGanador;
-const terminarJuego = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.terminarJuego = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('terminar-juego', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             console.log('sockets.ts | terminar-juego - ok');
             let idSocketJugador = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             let ganadores = partida.ganadores;
             let cartasSacadas = partida.cartasSacadas;
@@ -896,7 +864,7 @@ const terminarJuego = (cliente, servidor) => __awaiter(void 0, void 0, void 0, f
                 monedasRepartir = partida.acumuladoMonedasTirada / listaJugadores.length;
                 partida.acumuladoMonedasTirada = 0;
             }
-            catch (_a) {
+            catch (_z) {
                 console.log('Monedas repartidas división a 0');
             }
             for (let i = 0; i < listaJugadores.length; i++) {
@@ -923,7 +891,7 @@ const terminarJuego = (cliente, servidor) => __awaiter(void 0, void 0, void 0, f
                 token: tokenAdmin
             });
         }
-        catch (_b) {
+        catch (_0) {
             funcionDeRepuesta({
                 estatus: false
             });
@@ -931,8 +899,7 @@ const terminarJuego = (cliente, servidor) => __awaiter(void 0, void 0, void 0, f
         }
     }));
 });
-exports.terminarJuego = terminarJuego;
-const traerTodasSalas = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.traerTodasSalas = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('get-all-games', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             funcionDeRepuesta({
@@ -940,7 +907,7 @@ const traerTodasSalas = (cliente, servidor) => __awaiter(void 0, void 0, void 0,
                 partidas: servidor.getSalas()
             });
         }
-        catch (_a) {
+        catch (_1) {
             funcionDeRepuesta({
                 estatus: false,
             });
@@ -948,13 +915,12 @@ const traerTodasSalas = (cliente, servidor) => __awaiter(void 0, void 0, void 0,
         }
     }));
 });
-exports.traerTodasSalas = traerTodasSalas;
-const terminarPartida = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
+exports.terminarPartida = (cliente, servidor) => __awaiter(void 0, void 0, void 0, function* () {
     cliente.on('terminar-partida', (payload, funcionDeRepuesta) => __awaiter(void 0, void 0, void 0, function* () {
         try {
             console.log('sockets.ts | terminar-partida - ok');
             let idSocketJugador = cliente.id;
-            let idPartida = yield (0, exports.getSalasCliente)(cliente);
+            let idPartida = yield exports.getSalasCliente(cliente);
             let partida = servidor.traerDatosPartida(idPartida);
             //Antes de reiniciar el juego, mandamos ganadores
             let ganadores = partida.ganadores;
@@ -973,7 +939,7 @@ const terminarPartida = (cliente, servidor) => __awaiter(void 0, void 0, void 0,
                 monedasRepartir = partida.acumuladoMonedasTirada / listaJugadores.length;
                 partida.acumuladoMonedasTirada = 0;
             }
-            catch (_a) {
+            catch (_2) {
                 console.log('Monedas repartidas división a 0');
             }
             for (let i = 0; i < listaJugadores.length; i++) {
@@ -999,7 +965,7 @@ const terminarPartida = (cliente, servidor) => __awaiter(void 0, void 0, void 0,
                 token: tokenAdmin
             });
         }
-        catch (_b) {
+        catch (_3) {
             funcionDeRepuesta({
                 estatus: false,
             });
@@ -1007,4 +973,3 @@ const terminarPartida = (cliente, servidor) => __awaiter(void 0, void 0, void 0,
         }
     }));
 });
-exports.terminarPartida = terminarPartida;

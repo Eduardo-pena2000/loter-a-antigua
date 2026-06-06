@@ -18,7 +18,7 @@ const partida_1 = __importDefault(require("../classes/partida"));
 const { response } = require('express');
 const PartidaVip = require('../models/partidavip.model');
 const Jugador = require('../models/jugador.model');
-const traerJuegosFree = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.traerJuegosFree = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('salas.ts - traerJuegosFree');
     res.json({
         ok: true,
@@ -26,8 +26,7 @@ const traerJuegosFree = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_
         recibido: req.body
     });
 });
-exports.traerJuegosFree = traerJuegosFree;
-const traerJuegosVip = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.traerJuegosVip = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('salas.ts - traerJuegosVip');
     try {
         const partidas = yield PartidaVip.find({}).sort({ fecha: 'desc' });
@@ -44,8 +43,7 @@ const traerJuegosVip = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1
         });
     }
 });
-exports.traerJuegosVip = traerJuegosVip;
-const traerJuegosVipFuturos = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.traerJuegosVipFuturos = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('salas.ts - traerJuegosVipFuturos');
     try {
         let idJugador = req.uid; //Viene del token jwt
@@ -66,8 +64,7 @@ const traerJuegosVipFuturos = (req_1, ...args_1) => __awaiter(void 0, [req_1, ..
         });
     }
 });
-exports.traerJuegosVipFuturos = traerJuegosVipFuturos;
-const traerSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.traerSalaVIP = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('salas.ts - traerSalaVIP');
     try {
         const idSala = req.params.idSala;
@@ -85,8 +82,7 @@ const traerSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1],
         });
     }
 });
-exports.traerSalaVIP = traerSalaVIP;
-const traerGanadoresSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.traerGanadoresSalaVIP = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('salas.ts - traerGanadoresSalaVIP');
     try {
         const idSala = req.params.idSala;
@@ -104,8 +100,7 @@ const traerGanadoresSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ..
         });
     }
 });
-exports.traerGanadoresSalaVIP = traerGanadoresSalaVIP;
-const traerJugadoresPendientesSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.traerJugadoresPendientesSalaVIP = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('salas.ts - traerJugadoresPendientesSalaVIP');
     try {
         const idSala = req.params.idSala;
@@ -125,8 +120,7 @@ const traerJugadoresPendientesSalaVIP = (req_1, ...args_1) => __awaiter(void 0, 
         });
     }
 });
-exports.traerJugadoresPendientesSalaVIP = traerJugadoresPendientesSalaVIP;
-const traerJugadoresSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.traerJugadoresSalaVIP = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('salas.ts - traerJugadoresSalaVIP');
     try {
         const idSala = req.params.idSala;
@@ -146,8 +140,7 @@ const traerJugadoresSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ..
         });
     }
 });
-exports.traerJugadoresSalaVIP = traerJugadoresSalaVIP;
-const agregarJugadorSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.agregarJugadorSalaVIP = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('salas.ts - agregarJugadorSalaVIP');
     try {
         const idPartida = req.params.idSala;
@@ -192,8 +185,7 @@ const agregarJugadorSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ..
         });
     }
 });
-exports.agregarJugadorSalaVIP = agregarJugadorSalaVIP;
-const actualizarJugadorSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.actualizarJugadorSalaVIP = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('salas.ts - actualizarJugadorSalaVIP');
     try {
         const idPartida = req.params.idSala;
@@ -233,8 +225,7 @@ const actualizarJugadorSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1,
         });
     }
 });
-exports.actualizarJugadorSalaVIP = actualizarJugadorSalaVIP;
-const eliminarJugadorSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.eliminarJugadorSalaVIP = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('salas.ts - eliminarJugadorSalaVIP');
     try {
         const idPartida = req.params.idSala;
@@ -274,8 +265,7 @@ const eliminarJugadorSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, .
         });
     }
 });
-exports.eliminarJugadorSalaVIP = eliminarJugadorSalaVIP;
-const crearSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.crearSalaVIP = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('salas.ts - crearSalaVIP');
     let idPartida = '';
     try {
@@ -287,7 +277,7 @@ const crearSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1],
         let claveTirada = claseTiradas.getClaveTirada(partidaVIP.tiradas.length);
         console.log(claveTirada);
         partidaVIP.totalTiradas = claveTirada;
-        let nanoid = yield (0, nanoid_1.customAlphabet)('1234567890ABCDEFGH', 8);
+        let nanoid = yield nanoid_1.customAlphabet('1234567890ABCDEFGH', 8);
         idPartida = '' + nanoid();
         partidaVIP.idPartida = idPartida;
         const fecha = Date.now();
@@ -306,8 +296,7 @@ const crearSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1],
         });
     }
 });
-exports.crearSalaVIP = crearSalaVIP;
-const datosSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.datosSalaVIP = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('salas.ts - datosSalaVIP');
     try {
         const idJugador = req.params.idJugador;
@@ -341,8 +330,7 @@ const datosSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1],
         });
     }
 });
-exports.datosSalaVIP = datosSalaVIP;
-const actualizarSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.actualizarSalaVIP = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('salas.ts - actualizarSalaVIP');
     try {
         const idPartida = req.params.idSala;
@@ -383,8 +371,7 @@ const actualizarSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...arg
         });
     }
 });
-exports.actualizarSalaVIP = actualizarSalaVIP;
-const eliminarSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.eliminarSalaVIP = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('salas.ts - eliminarSalaVIP');
     try {
         const idPartida = req.params.idSala;
@@ -402,8 +389,7 @@ const eliminarSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_
         });
     }
 });
-exports.eliminarSalaVIP = eliminarSalaVIP;
-const agregarTableroSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.agregarTableroSalaVIP = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const { idPartida, idTablero, idUsuario } = req.body;
         const partidaVIP = yield PartidaVip.findById(idPartida);
@@ -437,8 +423,7 @@ const agregarTableroSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ..
         });
     }
 });
-exports.agregarTableroSalaVIP = agregarTableroSalaVIP;
-const quitarTableroSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.quitarTableroSalaVIP = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const { idPartida, idTablero, idUsuario } = req.body;
         const partidaVIP = yield PartidaVip.findById(idPartida);
@@ -475,7 +460,6 @@ const quitarTableroSalaVIP = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...
         });
     }
 });
-exports.quitarTableroSalaVIP = quitarTableroSalaVIP;
 module.exports = {
     traerJuegosFree: exports.traerJuegosFree,
     traerJuegosVip: exports.traerJuegosVip,

@@ -18,7 +18,7 @@ var jwtDecode = require('jwt-decode');
 const nanoid_1 = require("nanoid");
 const Codigo = require('../models/codigo.model');
 const Jugador = require('../models/jugador.model');
-const getCodigos = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.getCodigos = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('codigos.ts - getCodigos ');
     const codigos = yield Codigo.find({});
     res.json({
@@ -26,8 +26,7 @@ const getCodigos = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], v
         codigos
     });
 });
-exports.getCodigos = getCodigos;
-const cambiarCodigo = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.cambiarCodigo = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('codigos.ts - getCodigo ');
     try {
         const { codigo } = req.body;
@@ -71,8 +70,7 @@ const cambiarCodigo = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1]
         });
     }
 });
-exports.cambiarCodigo = cambiarCodigo;
-const generarCodigo = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.generarCodigo = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('codigos.ts - generarCodigo ');
     const { tipo, monedas } = req.body;
     let codigoNuevo = new Codigo();
@@ -85,7 +83,7 @@ const generarCodigo = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1]
     let idExistente = false;
     do {
         idExistente = false;
-        let nanoid = yield (0, nanoid_1.customAlphabet)('1234567890ABCDEFGH', 6);
+        let nanoid = yield nanoid_1.customAlphabet('1234567890ABCDEFGH', 6);
         codigoNuevo.codigo = '' + nanoid();
         const codigosExistentes = yield Codigo.findOne({ codigo: codigoNuevo.codigo });
         if (codigosExistentes) {
@@ -98,8 +96,7 @@ const generarCodigo = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1]
         codigo: codigoNuevo
     });
 });
-exports.generarCodigo = generarCodigo;
-const eliminaCodigo = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.eliminaCodigo = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('codigos.ts - eliminaCodigo ');
     const codigo = req.params.id;
     const codigos = yield Codigo.findById(codigo);
@@ -115,7 +112,6 @@ const eliminaCodigo = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1]
         msg: 'Código eliminado encontrado' + codigo
     });
 });
-exports.eliminaCodigo = eliminaCodigo;
 module.exports = {
     getCodigos: exports.getCodigos,
     cambiarCodigo: exports.cambiarCodigo,

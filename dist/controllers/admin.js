@@ -28,7 +28,7 @@ const bcrypt = require('bcryptjs');
 var jwtDecode = require('jwt-decode');
 const Jugador = require('../models/jugador.model');
 const Admin = require('../models/admin.model');
-const getUsuarios = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.getUsuarios = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('admin.ts - getUsuarios ');
     const usuarios = yield Admin.find({}, 'nombre email uid');
     res.json({
@@ -36,8 +36,7 @@ const getUsuarios = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], 
         usuarios
     });
 });
-exports.getUsuarios = getUsuarios;
-const getUsuario = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.getUsuario = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('admin.ts - getUsuarios ');
     const usuarios = yield Admin.find({}, 'nombre email uid');
     res.json({
@@ -45,8 +44,7 @@ const getUsuario = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], v
         usuarios
     });
 });
-exports.getUsuario = getUsuario;
-const getJugadores = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.getJugadores = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('admin.ts - getJugadores ');
     const desde = Number(req.query.desde) || 0;
     const jugadores = yield Jugador.find({}, 'nombre email telefono monedas tipo ');
@@ -55,8 +53,7 @@ const getJugadores = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1],
         jugadores
     });
 });
-exports.getJugadores = getJugadores;
-const actualizarUsuario = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.actualizarUsuario = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     // TODO: Validar token y comprobar si es el usuario correcto
     const uid = req.params.id;
     try {
@@ -101,8 +98,7 @@ const actualizarUsuario = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...arg
         });
     }
 });
-exports.actualizarUsuario = actualizarUsuario;
-const borrarUsuario = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.borrarUsuario = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     const uid = req.params.id;
     try {
         const usuarioDB = yield Admin.findById(uid);
@@ -126,8 +122,7 @@ const borrarUsuario = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1]
         });
     }
 });
-exports.borrarUsuario = borrarUsuario;
-const loginAdmin = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.loginAdmin = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     const { email, password } = req.body;
     try {
         // Verificar email
@@ -161,8 +156,7 @@ const loginAdmin = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], v
         });
     }
 });
-exports.loginAdmin = loginAdmin;
-const validarTokenAlumno = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.validarTokenAlumno = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     return res.status(200).json({
         ok: true,
         msg: 'Pasa por pruebas'
@@ -187,7 +181,6 @@ const validarTokenAlumno = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...ar
                 ok: true,
                 token,
                 usuario,
-                //menu: getMenuFrontEnd( usuario.role )
             });
         }))
             .catch((err) => {
@@ -206,8 +199,7 @@ const validarTokenAlumno = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...ar
         });
     }
 });
-exports.validarTokenAlumno = validarTokenAlumno;
-const renewTokenAdmin = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.renewTokenAdmin = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     const tokena = req.headers['x-token']; //
     if (!tokena) {
         return res.status(401).json({
@@ -228,7 +220,6 @@ const renewTokenAdmin = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_
                 ok: true,
                 token,
                 usuario,
-                //menu: getMenuFrontEnd( usuario.role )
             });
         }))
             .catch((err) => {
@@ -247,8 +238,7 @@ const renewTokenAdmin = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_
         });
     }
 });
-exports.renewTokenAdmin = renewTokenAdmin;
-const crearAdmin = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.crearAdmin = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     const { email, password } = req.body;
     try {
         const existeEmail = yield Admin.findOne({ email });
@@ -280,15 +270,13 @@ const crearAdmin = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], v
         });
     }
 });
-exports.crearAdmin = crearAdmin;
-const validarJWTb = (req, res, next) => {
+exports.validarJWTb = (req, res, next) => {
     console.log("Validar JWT");
     // Leer el Token
     const token = req.headers('x-token'); //
     console.log(token);
     next();
 };
-exports.validarJWTb = validarJWTb;
 module.exports = {
     getUsuarios: exports.getUsuarios,
     getUsuario: exports.getUsuario,

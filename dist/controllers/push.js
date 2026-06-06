@@ -12,7 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.crearNotificacion = exports.getNotificaciones = void 0;
 const { response } = require('express');
 const Notificacion = require('../models/notificacion.model');
-const getNotificaciones = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.getNotificaciones = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('Push - getNotificaciones');
     try {
         const notificaciones = yield Notificacion.find({}).sort({ fecha: 'desc' });
@@ -29,8 +29,7 @@ const getNotificaciones = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...arg
         });
     }
 });
-exports.getNotificaciones = getNotificaciones;
-const crearNotificacion = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.crearNotificacion = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('Push | crearNotificacion');
     try {
         const { mensaje, titulo, envia } = req.body;
@@ -49,7 +48,6 @@ const crearNotificacion = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...arg
         });
     }
 });
-exports.crearNotificacion = crearNotificacion;
 module.exports = {
     getNotificaciones: exports.getNotificaciones,
     crearNotificacion: exports.crearNotificacion,

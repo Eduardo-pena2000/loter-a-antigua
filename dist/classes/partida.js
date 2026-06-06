@@ -799,7 +799,7 @@ class Partida {
         return __awaiter(this, void 0, void 0, function* () {
             console.log('partida.ts | validarGanador');
             let cartasGanadoras = [];
-            let respuesta = (0, validar_jwt_1.jwtValido)(token);
+            let respuesta = validar_jwt_1.jwtValido(token);
             const idUsuario = respuesta.idUsuario;
             if (respuesta.estatus) {
                 console.log('Token válido');

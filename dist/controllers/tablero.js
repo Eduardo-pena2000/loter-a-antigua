@@ -13,15 +13,14 @@ exports.getTablerosJugador = exports.eliminarTableroJugadorAdmin = exports.elimi
 const { response } = require('express');
 const { generarJWT, validarJWTAdmin } = require('../helpers/jwt');
 const Jugador = require('../models/jugador.model');
-const pruebaTablero = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.pruebaTablero = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     res.json({
         ok: true,
         mensaje: 'Todo esta bien!!',
         recibido: req.body
     });
 });
-exports.pruebaTablero = pruebaTablero;
-const crearTablero = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.crearTablero = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('Tableros | crearTablero');
     try {
         const uid = req.uid; //Este valor viene del JWT
@@ -49,8 +48,7 @@ const crearTablero = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1],
         });
     }
 });
-exports.crearTablero = crearTablero;
-const crearTableroJugadorAdmin = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.crearTableroJugadorAdmin = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('Tableros | crearTableroJugadorAdmin');
     try {
         const { cartas, idUsuario } = req.body;
@@ -78,8 +76,7 @@ const crearTableroJugadorAdmin = (req_1, ...args_1) => __awaiter(void 0, [req_1,
         });
     }
 });
-exports.crearTableroJugadorAdmin = crearTableroJugadorAdmin;
-const editarTablero = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.editarTablero = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('Tableros | editarTablero');
     try {
         const uid = req.uid; //Este valor viene del JWT
@@ -111,8 +108,7 @@ const editarTablero = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1]
         });
     }
 });
-exports.editarTablero = editarTablero;
-const editarTableroJugadorAdmin = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.editarTableroJugadorAdmin = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('Tableros | editarTableroJugadorAdmin');
     try {
         const { cartas, idUsuario } = req.body;
@@ -145,8 +141,7 @@ const editarTableroJugadorAdmin = (req_1, ...args_1) => __awaiter(void 0, [req_1
         });
     }
 });
-exports.editarTableroJugadorAdmin = editarTableroJugadorAdmin;
-const getTableroJugador = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.getTableroJugador = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('Tableros | getTableroJugador');
     try {
         const idTablero = req.params.idTablero;
@@ -179,8 +174,7 @@ const getTableroJugador = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...arg
         });
     }
 });
-exports.getTableroJugador = getTableroJugador;
-const eliminarTablero = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.eliminarTablero = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('Tableros | eliminarTablero');
     try {
         const uid = req.uid; //Este valor viene del JWT
@@ -207,8 +201,7 @@ const eliminarTablero = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_
         });
     }
 });
-exports.eliminarTablero = eliminarTablero;
-const eliminarTableroJugadorAdmin = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.eliminarTableroJugadorAdmin = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('Tableros | eliminarTableroJugadorAdmin');
     try {
         const idTablero_eliminar = req.params.idTablero;
@@ -235,8 +228,7 @@ const eliminarTableroJugadorAdmin = (req_1, ...args_1) => __awaiter(void 0, [req
         });
     }
 });
-exports.eliminarTableroJugadorAdmin = eliminarTableroJugadorAdmin;
-const getTablerosJugador = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.getTablerosJugador = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('Tableros | getTablerosJugador');
     try {
         const uid = req.uid; //Este valor viene del JWT
@@ -261,7 +253,6 @@ const getTablerosJugador = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...ar
         });
     }
 });
-exports.getTablerosJugador = getTablerosJugador;
 module.exports = {
     pruebaTablero: exports.pruebaTablero,
     crearTablero: exports.crearTablero,

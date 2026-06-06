@@ -11,7 +11,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.dbConnection = void 0;
 const mongoose = require('mongoose');
-const dbConnection = () => __awaiter(void 0, void 0, void 0, function* () {
+exports.dbConnection = () => __awaiter(void 0, void 0, void 0, function* () {
     try {
         yield mongoose.connect(process.env.DB_CNN, {
             useNewUrlParser: true,
@@ -25,7 +25,6 @@ const dbConnection = () => __awaiter(void 0, void 0, void 0, function* () {
         //throw new Error('Error a la hora de iniciar la BD ver logs');
     }
 });
-exports.dbConnection = dbConnection;
 module.exports = {
     dbConnection: exports.dbConnection
 };

@@ -17,7 +17,7 @@ const nanoid_1 = require("nanoid");
 const Recuperacion = require('../models/recuperacion.model');
 const Jugador = require('../models/jugador.model');
 // email sender function
-const sendMail = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.sendMail = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     // Definimos el transporter
     console.log('Mail - sendMail');
     console.log('Mail', process.env.MAIL, 'Pass', process.env.MAIL_PASS);
@@ -34,7 +34,7 @@ const sendMail = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], voi
             pool: true,
             host: process.env.MAIL_SERVIDOR,
             port: process.env.MAIL_PUERTO,
-            secure: false, // upgrade later with STARTTLS
+            secure: false,
             auth: {
                 user: process.env.MAIL,
                 pass: process.env.MAIL_PASS
@@ -44,7 +44,7 @@ const sendMail = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], voi
             }
         });
         // Definimos el email
-        let nanoid = yield (0, nanoid_1.customAlphabet)('1234567890ABCDEFGH', 6);
+        let nanoid = yield nanoid_1.customAlphabet('1234567890ABCDEFGH', 6);
         let codigo = '' + nanoid();
         var mailOptions = {
             from: '"' + process.env.MAIL_NAME + '" <' + process.env.MAIL + '>',
@@ -88,8 +88,7 @@ const sendMail = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], voi
         });
     }
 });
-exports.sendMail = sendMail;
-const restoreMail = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.restoreMail = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const { correo, token } = req.body;
         console.log('body', req.body);
@@ -120,8 +119,7 @@ const restoreMail = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], 
         });
     }
 });
-exports.restoreMail = restoreMail;
-const actualizarPassRestore = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.actualizarPassRestore = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const { correo, token, password } = req.body;
         let resultado = yield Recuperacion.findOne({ $and: [
@@ -160,7 +158,6 @@ const actualizarPassRestore = (req_1, ...args_1) => __awaiter(void 0, [req_1, ..
         });
     }
 });
-exports.actualizarPassRestore = actualizarPassRestore;
 module.exports = {
     sendMail: exports.sendMail,
     restoreMail: exports.restoreMail,

@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.generarJWTAdmin = exports.generarJWT = exports.generarTokenUsuario = exports.validarJWTAdmin = void 0;
 const jwt = require('jsonwebtoken');
-const validarJWTAdmin = (tokena) => {
+exports.validarJWTAdmin = (tokena) => {
     return new Promise((resolve, reject) => {
         try {
             jwt.verify(tokena, process.env.JWT_SECRET);
@@ -13,8 +13,7 @@ const validarJWTAdmin = (tokena) => {
         }
     });
 };
-exports.validarJWTAdmin = validarJWTAdmin;
-const generarTokenUsuario = (usuario) => {
+exports.generarTokenUsuario = (usuario) => {
     return new Promise((resolve, reject) => {
         const payload = {
             uid: usuario._id,
@@ -36,8 +35,7 @@ const generarTokenUsuario = (usuario) => {
         });
     });
 };
-exports.generarTokenUsuario = generarTokenUsuario;
-const generarJWT = (uid, eid, email, nombre, monedas) => {
+exports.generarJWT = (uid, eid, email, nombre, monedas) => {
     return new Promise((resolve, reject) => {
         const payload = {
             uid,
@@ -59,8 +57,7 @@ const generarJWT = (uid, eid, email, nombre, monedas) => {
         });
     });
 };
-exports.generarJWT = generarJWT;
-const generarJWTAdmin = (uid) => {
+exports.generarJWTAdmin = (uid) => {
     return new Promise((resolve, reject) => {
         const payload = {
             uid,
@@ -78,7 +75,6 @@ const generarJWTAdmin = (uid) => {
         });
     });
 };
-exports.generarJWTAdmin = generarJWTAdmin;
 module.exports = {
     generarJWT: exports.generarJWT,
     generarJWTAdmin: exports.generarJWTAdmin,

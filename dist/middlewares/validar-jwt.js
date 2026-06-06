@@ -25,7 +25,7 @@ const validarJWT = (req, res, next) => {
         });
     }
 };
-const jwtValido = (token) => {
+exports.jwtValido = (token) => {
     console.log("validar-jwt | jwtValido");
     let estatus = false;
     let idUsuario = '';
@@ -41,7 +41,6 @@ const jwtValido = (token) => {
         idUsuario: idUsuario
     };
 };
-exports.jwtValido = jwtValido;
 module.exports = {
     validarJWT,
     jwtValido: exports.jwtValido,

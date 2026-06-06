@@ -16,15 +16,14 @@ const axios = require('axios');
 const { generarJWT, validarJWTAdmin } = require('../helpers/jwt');
 //Jugadores
 const Jugador = require('../models/jugador.model');
-const pruebaConexion = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.pruebaConexion = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     res.json({
         ok: true,
         mensaje: 'Todo esta bien!!',
         recibido: req.body
     });
 });
-exports.pruebaConexion = pruebaConexion;
-const crearJugador = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.crearJugador = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('Jugador | crearJugador');
     try {
         //Validamos existencia
@@ -59,8 +58,7 @@ const crearJugador = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1],
         });
     }
 });
-exports.crearJugador = crearJugador;
-const crearJugadorAdmin = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.crearJugadorAdmin = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('Jugador | crearJugadorAdmin');
     try {
         //Validamos existencia
@@ -94,8 +92,7 @@ const crearJugadorAdmin = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...arg
         });
     }
 });
-exports.crearJugadorAdmin = crearJugadorAdmin;
-const loginJugador = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.loginJugador = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('Jugador | loginJugador');
     const { email, password } = req.body;
     try {
@@ -133,8 +130,7 @@ const loginJugador = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1],
         });
     }
 });
-exports.loginJugador = loginJugador;
-const getDatosJugadorToken = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.getDatosJugadorToken = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('Jugador | getDatosJugadorToken');
     try {
         const uid = req.uid; //Este valor viene del JWT
@@ -159,8 +155,7 @@ const getDatosJugadorToken = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...
         });
     }
 });
-exports.getDatosJugadorToken = getDatosJugadorToken;
-const getDatosJugadorURL = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.getDatosJugadorURL = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('Jugador | getDatosJugadorURL');
     try {
         const uid = req.params.idJugador; //Este valor viene del JWT
@@ -185,8 +180,7 @@ const getDatosJugadorURL = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...ar
         });
     }
 });
-exports.getDatosJugadorURL = getDatosJugadorURL;
-const actualizarDatosJugadorURL = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.actualizarDatosJugadorURL = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('Jugador | actualizarDatosJugadorURL');
     try {
         const uid = req.params.idJugador;
@@ -218,8 +212,7 @@ const actualizarDatosJugadorURL = (req_1, ...args_1) => __awaiter(void 0, [req_1
         });
     }
 });
-exports.actualizarDatosJugadorURL = actualizarDatosJugadorURL;
-const actualizaContrasenaJugadorURL = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.actualizaContrasenaJugadorURL = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('Jugador | actualizaContrasenaJugadorURL');
     try {
         const uid = req.params.idJugador;
@@ -255,8 +248,7 @@ const actualizaContrasenaJugadorURL = (req_1, ...args_1) => __awaiter(void 0, [r
         });
     }
 });
-exports.actualizaContrasenaJugadorURL = actualizaContrasenaJugadorURL;
-const actualizarDatosJugadorToken = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.actualizarDatosJugadorToken = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('Jugador | actualizarDatosJugadorToken');
     try {
         const uid = req.uid; //Este valor viene del JWT
@@ -288,8 +280,7 @@ const actualizarDatosJugadorToken = (req_1, ...args_1) => __awaiter(void 0, [req
         });
     }
 });
-exports.actualizarDatosJugadorToken = actualizarDatosJugadorToken;
-const actualizarMonedasJugadorToken = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.actualizarMonedasJugadorToken = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log('Jugador | actualizarMonedasJugadorToken');
     try {
         const uid = req.uid; //Este valor viene del JWT
@@ -318,8 +309,7 @@ const actualizarMonedasJugadorToken = (req_1, ...args_1) => __awaiter(void 0, [r
         });
     }
 });
-exports.actualizarMonedasJugadorToken = actualizarMonedasJugadorToken;
-const renewToken = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.renewToken = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log("Auth | renewToken");
     const uid = req.uid;
     // Obtener el usuario por UID 
@@ -330,8 +320,7 @@ const renewToken = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], v
         token,
     });
 });
-exports.renewToken = renewToken;
-const borrarJugador = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.borrarJugador = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     const uid = req.params.idJugador; //id Jugador viene de url
     try {
         const usuarioDB = yield Jugador.findById(uid);
@@ -355,8 +344,7 @@ const borrarJugador = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1]
         });
     }
 });
-exports.borrarJugador = borrarJugador;
-const getFBData = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.getFBData = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log("Auth | getFBData");
     const { token, userID } = req.body;
     axios.get(`https://graph.facebook.com/${userID}?fields=id,name,picture.width(720),birthday,email&access_token=${token}`).then((resp) => __awaiter(void 0, void 0, void 0, function* () {
@@ -398,8 +386,7 @@ const getFBData = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], vo
         });
     });
 });
-exports.getFBData = getFBData;
-const getGoogleData = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1], void 0, function* (req, res = response) {
+exports.getGoogleData = (req, res = response) => __awaiter(void 0, void 0, void 0, function* () {
     console.log("Auth | getGoogleData");
     const { userID, token, nombre, correo } = req.body;
     try {
@@ -438,7 +425,6 @@ const getGoogleData = (req_1, ...args_1) => __awaiter(void 0, [req_1, ...args_1]
         });
     }
 });
-exports.getGoogleData = getGoogleData;
 module.exports = {
     crearJugador: exports.crearJugador,
     crearJugadorAdmin: exports.crearJugadorAdmin,
