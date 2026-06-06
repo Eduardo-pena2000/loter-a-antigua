@@ -14,6 +14,7 @@ import { crearJugador,
          renewToken,
          getFBData,
          getGoogleData,
+         loginAnonimo,
     } from '../controllers/jugador'; 
 import {
         getJugadoresPartida
@@ -96,6 +97,11 @@ router.put('/api/test', [
 router.post('/api/login', 
         ( req: Request, res: Response) => { 
             loginJugador(req,res) ;
+        });
+
+router.post('/api/login/anonymous', 
+        ( req: Request, res: Response) => { 
+            loginAnonimo(req,res) ;
         });
 router.get('/api/login/renew-client',[
             validarJWT

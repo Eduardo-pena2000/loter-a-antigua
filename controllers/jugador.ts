@@ -519,6 +519,35 @@ export const getGoogleData = async( req: any, res = response ) => {
     } 
 }
 
+export const loginAnonimo = async(req: any, res = response) => { 
+    console.log('Jugador | loginAnonimo');
+    try { 
+        const uniqueId = Math.random().toString(36).substring(2, 10);
+        const nombre = 'Invitado_' + uniqueId;
+        const email = `invitado_${uniqueId}@loteria.com`;
+        
+        const jugador = new Jugador({ nombre, email, telefono: '' });  
+        jugador.tipo = 'USER';
+        
+        // Encriptar contraseña
+        const salt = bcrypt.genSaltSync();
+        jugador.password = bcrypt.hashSync( 'anonimo_123', salt );
+ 
+        await jugador.save();
+        const token = await generarJWT( jugador._id, jugador.tipo, jugador.email, jugador.nombre, jugador.monedas  );
+
+        res.json({
+            ok: true,
+            jugador,
+            token,
+            tableros: jugador.tableros
+        }); 
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ ok: false, msg: 'Error en login anonimo' });
+    } 
+}
+
 module.exports = {
     crearJugador,
     crearJugadorAdmin,
@@ -534,4 +563,5 @@ module.exports = {
     renewToken,
     getFBData,
     getGoogleData,
+    loginAnonimo,
 }
